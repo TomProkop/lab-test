@@ -70,6 +70,21 @@ export const useStyles = makeStyles({
     color: tokens.colorNeutralForegroundOnBrand,
     backgroundColor: tokens.colorBrandBackground,
   },
+  pickTile: {
+    color: "#ffffff",
+    backgroundColor: "#14532d",
+    border: `${tokens.strokeWidthThin} solid #14532d`,
+    ":active": {
+      backgroundColor: "#0d3d21",
+    },
+  },
+  pickIcon: {
+    color: "#ffffff",
+    backgroundColor: "#0d3d21",
+  },
+  pickHint: {
+    color: "#e8f5e9",
+  },
   tileLabel: {
     fontSize: tokens.fontSizeBase500,
     fontWeight: tokens.fontWeightSemibold,
