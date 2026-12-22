@@ -8,28 +8,27 @@ import {
 import { PcfProvider } from "@/providers/pcf-provider"
 import { ThemeProviderContext, type Theme } from "@/providers/theme-context"
 
-// Power Apps brand purple (#742774) at shade 80, the primary brand slot.
-const powerAppsBrand: BrandVariants = {
-  10: "#0B030B",
-  20: "#1A081A",
-  30: "#290D29",
-  40: "#381238",
-  50: "#471847",
-  60: "#561D56",
-  70: "#652265",
-  80: "#742774",
-  90: "#854085",
-  100: "#965A96",
-  110: "#A773A7",
-  120: "#B88DB8",
-  130: "#C8A6C8",
-  140: "#D9BFD9",
-  150: "#EAD9EA",
-  160: "#FBF2FB",
+const orangeBrand: BrandVariants = {
+  10: "#1A0800",
+  20: "#331000",
+  30: "#4D1800",
+  40: "#662100",
+  50: "#802900",
+  60: "#993100",
+  70: "#A83900",
+  80: "#B34000",
+  90: "#C6530D",
+  100: "#D76A20",
+  110: "#E6813D",
+  120: "#F1995B",
+  130: "#F7B17D",
+  140: "#FAC8A3",
+  150: "#FDE0CB",
+  160: "#FFF1E8",
 }
 
-const lightTheme = createLightTheme(powerAppsBrand)
-const darkTheme = createDarkTheme(powerAppsBrand)
+const lightTheme = createLightTheme(orangeBrand)
+const darkTheme = createDarkTheme(orangeBrand)
 
 type ThemeProviderProps = {
   children: React.ReactNode

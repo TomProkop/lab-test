@@ -1,0 +1,13 @@
+scripts:
+  - name: Run worker app (live)
+    command: '(until curl -s http://localhost:5173 >/dev/null; do sleep 1; done; DISPLAY=${DISPLAY:-:$(ls /tmp/.X11-unix | head -1 | tr -d X)} setsid google-chrome --no-sandbox http://localhost:5173 >/dev/null 2>&1) & cd "$(git rev-parse --show-toplevel)/src/Apps.WarehousePicking" && npm install && npm run dev'
+  - name: Preview my app
+    command: 'export DOTNET_ROLL_FORWARD=Major TXC_PLAINTEXT_FALLBACK=1; ~/.dotnet/tools/txc env sln import src/Solutions.UI --wait --profile dev && echo "Ready - click Open Warehouse app"'
+  - name: Open Warehouse app
+    command: 'DISPLAY=${DISPLAY:-:$(ls /tmp/.X11-unix | head -1 | tr -d X)} setsid google-chrome --no-sandbox "https://prokopus.crm.dynamics.com/main.aspx?appname=lab_warehouseapp" >/dev/null 2>&1 &'
+  - name: Open Power Apps
+    command: 'DISPLAY=${DISPLAY:-:$(ls /tmp/.X11-unix | head -1 | tr -d X)} setsid google-chrome --no-sandbox https://make.powerapps.com >/dev/null 2>&1 &'
+  - name: Open admin center
+    command: 'DISPLAY=${DISPLAY:-:$(ls /tmp/.X11-unix | head -1 | tr -d X)} setsid google-chrome --no-sandbox https://admin.powerplatform.microsoft.com >/dev/null 2>&1 &'
+  - name: What is installed in Dev
+    command: 'export DOTNET_ROLL_FORWARD=Major TXC_PLAINTEXT_FALLBACK=1; ~/.dotnet/tools/txc env sln list --managed false --profile dev --format text'

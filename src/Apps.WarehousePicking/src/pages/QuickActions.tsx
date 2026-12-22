@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 import { Link } from "react-router-dom";
-import { Body1, Title1 } from "@fluentui/react-components";
+import { Body1, Title1, mergeClasses } from "@fluentui/react-components";
 import {
   ArrowDownloadRegular,
   ArrowUploadRegular,
@@ -26,17 +26,17 @@ export default function QuickActionsPage() {
   return (
     <div className={styles.page}>
       <div className={styles.intro}>
-        <Title1 as="h1">Quick actions</Title1>
+        <Title1 as="h1">What do you need today?</Title1>
         <Body1 className={styles.muted}>What are you doing?</Body1>
       </div>
 
       <div className={styles.tiles}>
         {TILES.map((tile) => (
-          <Link key={tile.to} to={tile.to} className={styles.tile} data-testid={`tile-${tile.to.slice(1)}`}>
-            <span className={styles.tileIcon}>{tile.icon}</span>
+          <Link key={tile.to} to={tile.to} className={mergeClasses(styles.tile, tile.to === "/pick" && styles.pickTile)} data-testid={`tile-${tile.to.slice(1)}`}>
+            <span className={mergeClasses(styles.tileIcon, tile.to === "/pick" && styles.pickIcon)}>{tile.icon}</span>
             <span className={styles.tileText}>
               <span className={styles.tileLabel}>{tile.label}</span>
-              <span className={styles.tileHint}>{tile.hint}</span>
+              <span className={mergeClasses(styles.tileHint, tile.to === "/pick" && styles.pickHint)}>{tile.hint}</span>
             </span>
           </Link>
         ))}
