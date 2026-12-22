@@ -57,6 +57,18 @@ Re-running a checkpoint is safe: with nothing new to commit it only makes sure t
 there; with new changes it opens another PR for the same checkpoint and moves the tag; and a
 PR left open by an interrupted run is picked up again instead of duplicated.
 
+## Agentic pull request review
+
+The `Agentic review` workflow reviews each pull request against `.github/review/ARCHITECTURE.md`
+and the relevant design specs. It can leave non-blocking inline comments and a review summary;
+it does not approve or request changes. Build and test workflows remain separate checks.
+
+The workflow uses GitHub Copilot. In a personal repository, add a fine-grained personal access
+token with **Copilot Requests: Read** as an Actions repository secret named
+`COPILOT_GITHUB_TOKEN` (Settings → Secrets and variables → Actions). Do not put the token in
+source files. Organization repositories with centralized Copilot billing can instead use the
+`copilot-requests: write` workflow permission.
+
 ## Checkpoints
 
 | # | Script | Goal |
